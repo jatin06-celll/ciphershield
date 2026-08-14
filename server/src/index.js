@@ -28,7 +28,7 @@ app.use(helmet({
 const allowedOrigins = [
   process.env.CLIENT_URL,
   'http://localhost:5173',
-  'https://ciphershield-ai.vercel.app'
+  'https://ciphershield-nine.vercel.app'
 ].filter(Boolean);
 
 app.use(cors({
