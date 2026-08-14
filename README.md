@@ -67,12 +67,27 @@ ciphershield-ai/
 
 ## 🔐 Cryptographic Architecture
 
-### Enhanced Hill Cipher Engine
-1. **Dynamic Key Generation** — `K = SHA-512(masterKey + timestamp + nonce + salt)` → invertible matrix (mod 257)
-2. **Dual S-Box Substitution** — High/Low byte substitution before matrix multiplication
-3. **Matrix Multiplication** — Hill cipher with prime modular arithmetic (mod 257)
-4. **SPN Diffusion** — N configurable rounds of: Substitution → Permutation → Matrix Transform → Byte Mixing
-5. **ML Prediction** — Weighted classifier predicts Weak/Moderate/Strong/Very Strong with confidence
+For a complete, in-depth explanation of the core algorithms, mathematics, and ML weighting, please read the [Project Summary and Architecture Document](./Project_Summary_and_Architecture.md).
+
+### Enhanced Hill Cipher Engine (`hillCipher.js`)
+1. **Dynamic Key Generation** — `K = SHA-512(masterKey + timestamp + nonce + salt)` → invertible matrix (mod 256/257). Validates mathematically that the matrix is non-zero and invertible.
+2. **Dual S-Box Substitution** — High/Low byte substitution using an AES-inspired non-linear S-Box before matrix multiplication to thwart linear cryptanalysis.
+3. **Permutation** — Shuffles bytes across blocks using a deterministic hash of the nonce/timestamp.
+4. **Matrix Multiplication** — Hill cipher with prime modular arithmetic (mod 256). Provides robust diffusion.
+5. **Byte Mixing** — Rotational shifts based on round numbers.
+
+### Security Analysis (`securityAnalysis.js`)
+Calculates real-time mathematical proofs of cipher strength:
+- **Shannon Entropy** (Randomness of bytes)
+- **Avalanche Effect** (Bit-flip sensitivity)
+- **NPCR & UACI** (Differential image attacks)
+- **Correlation** (Adjacent pixel relationships)
+
+### Machine Learning Predictor (`mlPredictor.js`)
+A pure JavaScript decision-tree heuristic classifier.
+- Extracts features from the `securityAnalysis` metrics.
+- Applies specific cryptographic weights (e.g., Entropy: 0.25, Avalanche: 0.20).
+- Normalizes scores and applies a softmax-style curve to predict Weak/Moderate/Strong/Very Strong with confidence percentages.
 
 ### Supported Matrix Sizes
 - 2×2, 3×3, 4×4, 8×8
