@@ -155,9 +155,10 @@ export default function ReportsPage() {
                     <div className="flex items-center gap-3">
                       <CheckCircle size={20} className="text-emerald-400" />
                       <div>
-                        <p className="text-white font-semibold">ML Prediction: {selected.reportData.mlPrediction.label}</p>
+                        <p className="text-white font-semibold">Strength Prediction: {selected.reportData.mlPrediction.label}</p>
                         <p className="text-gray-400 text-sm">Confidence: {Math.round((selected.reportData.mlPrediction.confidence || 0) * 100)}%</p>
                       </div>
+
                     </div>
                   </div>
                 )}

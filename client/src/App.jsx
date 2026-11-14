@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
 import Sidebar from './components/Sidebar';
 import MatrixBackground from './components/MatrixBackground';
+import AICopilotDrawer from './components/AICopilotDrawer';
 
 // Pages
 import LandingPage from './pages/LandingPage';
@@ -39,9 +40,11 @@ function AppLayout({ children }) {
           {children}
         </div>
       </main>
+      <AICopilotDrawer />
     </div>
   );
 }
+
 
 export default function App() {
   return (

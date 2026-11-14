@@ -9,8 +9,9 @@ const FEATURES = [
   { icon: Shield, title: 'SPN Architecture', desc: 'Configurable 2-16 round Substitution-Permutation Network with byte mixing for maximum diffusion.', color: 'purple' },
   { icon: Eye, title: 'Image Encryption', desc: 'Pixel-level encryption with entropy, NPCR, UACI, PSNR analysis and side-by-side histogram comparison.', color: 'blue' },
   { icon: BarChart3, title: 'Security Dashboard', desc: 'Real-time avalanche effect, Shannon entropy, correlation, and key sensitivity analysis with interactive charts.', color: 'yellow' },
-  { icon: Cpu, title: 'ML Strength Predictor', desc: 'Classify cipher robustness as Weak/Moderate/Strong/Very Strong with confidence scores using our JS-based ML model.', color: 'red' },
+  { icon: Cpu, title: 'Strength Predictor', desc: 'Classify cipher robustness as Weak/Moderate/Strong/Very Strong with confidence scores and cryptographic auditing.', color: 'red' },
 ];
+
 
 const TECH_STACK = ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Framer Motion', 'Recharts', 'Zustand'];
 

@@ -11,6 +11,7 @@ import compareRoutes from './routes/compare.js';
 import mlRoutes from './routes/ml.js';
 import adminRoutes from './routes/admin.js';
 import reportRoutes from './routes/reports.js';
+import aiRoutes from './routes/ai.js';
 
 dotenv.config();
 
@@ -74,6 +75,7 @@ app.use('/api/encrypt', encryptRoutes);
 app.use('/api/analysis', analysisRoutes);
 app.use('/api/compare', compareRoutes);
 app.use('/api/ml', mlRoutes);
+app.use('/api/ai', aiRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/reports', reportRoutes);
 

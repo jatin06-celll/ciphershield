@@ -167,9 +167,10 @@ export default function ImageEncryptPage() {
 
               {result.prediction && (
                 <GlassCard className="p-5">
-                  <h3 className="text-white font-semibold text-sm mb-3">ML Security Prediction</h3>
+                  <h3 className="text-white font-semibold text-sm mb-3">Strength Prediction</h3>
                   <StrengthMeter label={result.prediction.label} confidence={result.prediction.confidence} />
                 </GlassCard>
+
               )}
 
               <GlassCard className="p-4">

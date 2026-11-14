@@ -210,8 +210,9 @@ export default function TextEncryptPage() {
               <MetricCard title="Enc Time" value={metrics.encTime} unit="ms" icon={Clock} color="purple" subtitle="Processing time" />
               {metrics.prediction && (
                 <GlassCard className="p-5">
-                  <h3 className="text-white font-semibold text-sm mb-3">ML Strength Prediction</h3>
+                  <h3 className="text-white font-semibold text-sm mb-3">Strength Prediction</h3>
                   <StrengthMeter label={metrics.prediction.label} confidence={metrics.prediction.confidence} />
+
                   <div className="mt-3 space-y-1">
                     {Object.entries(metrics.prediction.probabilities || {}).map(([lbl, prob]) => (
                       <div key={lbl} className="flex items-center gap-2 text-xs">
