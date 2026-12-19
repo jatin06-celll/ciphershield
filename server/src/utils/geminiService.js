@@ -172,11 +172,13 @@ function getLocalCryptographicAnswer(query = '', context = {}) {
   }
 
   if (q.includes('who are you') || q.includes('what are you') || q.includes('what can you do')) {
-    return `I am **CipherShield Copilot**, an AI assistant dedicated exclusively to **CipherShield AI** and applied cryptography.\n\nHere is what I can assist you with:\n` +
-      `- **Cipher Configuration:** Choosing matrix sizes ($2\\times2, 3\\times3, 4\\times4, 8\\times8$) and rounds ($2\\text{--}16$).\n` +
-      `- **Security Metrics:** Explaining Shannon Entropy, Avalanche Effect, NPCR, UACI, and byte correlation.\n` +
-      `- **Mathematical Principles:** Dual S-Box layers, modular matrix invertibility mod 256, and SPN diffusion.\n` +
-      `- **Attack Defenses:** Explaining resistance to linear, differential, and known-plaintext attacks.`;
+    return `I am CipherShield Copilot, an AI assistant dedicated exclusively to CipherShield AI and applied cryptography.
+
+Here is what I can help you with:
+- Cipher configuration: choosing matrix sizes (2x2, 3x3, 4x4, 8x8) and rounds (2 to 16).
+- Security metrics: explaining Shannon Entropy, Avalanche Effect, NPCR, UACI, and byte correlation.
+- Mathematical principles: Dual S-Box layers, modular matrix invertibility mod 256, and SPN diffusion.
+- Attack defenses: explaining resistance to linear, differential, and known-plaintext attacks.`;
   }
 
   // Cryptographic Keywords Check
@@ -184,93 +186,72 @@ function getLocalCryptographicAnswer(query = '', context = {}) {
 
   // STRICT GUARDRAIL: Refuse anything not related to CipherShield / Cryptography
   if (!isCryptographic) {
-    return `I am specifically dedicated to **CipherShield AI** and cryptographic security.\n\nI can only answer questions related to this project—such as our Enhanced Dynamic Hill Cipher, SPN architecture, matrix configurations, S-Boxes, or security analysis metrics (Entropy, Avalanche, NPCR/UACI).\n\nPlease ask a question related to CipherShield AI or cryptography!`;
+    return `I am specifically dedicated to CipherShield AI and cryptographic security.
+
+I can only answer questions related to this project—such as our Enhanced Dynamic Hill Cipher, SPN architecture, matrix configurations, S-Boxes, or security analysis metrics (Entropy, Avalanche, NPCR/UACI).
+
+Please ask a question related to CipherShield AI or cryptography!`;
   }
 
   // Cryptographic & Mathematical Queries
   if (q.includes('4x4') || q.includes('4×4') || (q.includes('matrix') && q.includes('2x2'))) {
-    return `### Why a 4×4 Matrix is Superior to 2×2 in Hill Ciphers:
+    return `A 4×4 matrix is much stronger than a 2×2 matrix in Hill Ciphers for three main reasons:
 
-1. **Exponentially Larger Key Space:**
-   - A $2 \\times 2$ matrix over $\\mathbb{Z}_{256}$ operates on 4-byte blocks with a key space bounded by $256^4 \\approx 4.29 \\times 10^9$ keys—trivial to brute force on modern GPUs.
-   - A $4 \\times 4$ matrix operates on 16-byte (128-bit) blocks with a key space bounded by $256^{16} \\approx 3.4 \\times 10^{38}$ configurations—computationally unbreakable by brute force.
+1. Much larger key space: A 2×2 matrix over mod 256 works on 4-byte blocks with up to 256^4 (about 4.29 billion) keys, which is easy to brute force on modern GPUs. A 4×4 matrix works on 16-byte (128-bit) blocks with up to 256^16 (about 3.4 × 10^38) combinations, making brute force infeasible.
 
-2. **Resistance to Known-Plaintext Attacks (KPA):**
-   - In a classic $2 \\times 2$ Hill Cipher, an adversary needs only **2 known plaintext-ciphertext block pairs** (4 bytes total) to solve the matrix equations using Gaussian elimination.
-   - A $4 \\times 4$ matrix requires 4 independent linear vector pairs (16 bytes), which combined with CipherShield's **Dual S-Box SPN layer**, completely eliminates linear solvability.
+2. Resistance to Known-Plaintext Attacks: In a classic 2×2 Hill Cipher, an attacker only needs 2 known plaintext-ciphertext block pairs (4 bytes total) to solve the matrix. A 4×4 matrix requires 4 independent pairs (16 bytes), and combined with CipherShield's Dual S-Box SPN layer, linear solving is completely blocked.
 
-3. **Superior Inter-Byte Diffusion:**
-   - In a $4 \\times 4$ matrix, multiplying 16 bytes simultaneously spreads input byte variance across the entire 128-bit state in a single round.`;
+3. Better diffusion: Multiplying 16 bytes at once spreads any change in a single input byte across the entire 128-bit state in a single round.`;
   }
 
   if (q.includes('avalanche') || q.includes('48%') || q.includes('50%')) {
-    return `### How to Achieve >48% Avalanche Effect:
+    return `To achieve an Avalanche Effect above 48% (the ideal target is 50%, meaning flipping 1 input bit flips half the output bits):
 
-The ideal Avalanche Effect is **50%** (flipping 1 bit in plaintext or key flips half the ciphertext bits).
-
-1. **Increase SPN Rounds:**
-   - Set rounds to **4 or 8**. In Round 1, an input bit flip spreads to matrix row elements; in Round 2, S-Box substitution amplifies non-linearity; by Round 4, full state diffusion is achieved.
-2. **Use 4×4 or 8×8 Matrix Dimensions:**
-   - Larger block dimensions guarantee cross-byte branch numbers $\\ge 5$, diffusing single-bit perturbations rapidly.
-3. **Enable Dynamic Timestamp Salt:**
-   - CipherShield mixes the master key with millisecond timestamps and a cryptographic salt via SHA-512, preventing identical bit propagation across sessions.`;
+1. Increase SPN rounds to 4 or 8. In Round 1, a bit flip spreads across matrix row elements; in Round 2, the S-Box amplifies non-linearity; by Round 4, full state diffusion is reached.
+2. Use 4×4 or 8×8 matrix dimensions so single-bit changes diffuse rapidly across larger blocks.
+3. Keep dynamic timestamp salting enabled. CipherShield mixes the master key with millisecond timestamps and a cryptographic salt via SHA-512, preventing identical bit propagation across sessions.`;
   }
 
   if (q.includes('entropy') || q.includes('shannon')) {
-    return `### Shannon Entropy in 8-Bit Ciphers:
+    return `Shannon Entropy measures how random and unpredictable your ciphertext is, using the formula H(X) = -Σ P(x_i) × log2(P(x_i)).
 
-Shannon Entropy measures information density and unpredictability:
-$$H(X) = -\\sum_{i=1}^{n} P(x_i) \\log_2 P(x_i)$$
+For 8-bit byte-oriented ciphertext (256 possible byte values from 0 to 255), the maximum theoretical entropy is 8.0 bits/byte (since log2(256) = 8).
 
-- **Ideal Target:** For byte-oriented ciphertext (256 possible byte values $0\\text{--}255$), maximum theoretical entropy is **8.0 bits/byte** ($\\log_2 256 = 8$).
-- **Interpretation:**
-  - **7.90 – 8.00 bits/byte:** Ideal randomness. Ciphertext is indistinguishable from true white noise.
-  - **< 7.00 bits/byte:** Statistical leakage exists; frequency analysis attacks may be viable.`;
+Here is how to read your score:
+- 7.90 to 8.00 bits/byte: Ideal randomness—the ciphertext is practically indistinguishable from white noise.
+- Below 7.00 bits/byte: Some statistical patterns remain, so frequency analysis attacks may be possible.`;
   }
 
   if (q.includes('npcr') || q.includes('uaci') || q.includes('image')) {
-    return `### NPCR & UACI in Image Encryption:
+    return `When encrypting images, visual outlines need to be completely hidden. Two metrics measure this:
 
-When encrypting images, visual outlines must be completely eradicated:
-- **NPCR (Number of Pixels Change Rate):** Measures the percentage of different pixels between two cipher-images when one original pixel is altered.
-  - *Ideal score:* **> 99.6%**
-- **UACI (Unified Average Changing Intensity):** Measures the average intensity difference between pixels.
-  - *Ideal score:* **~33.4%** for 8-bit grayscale / RGB channels.
+- NPCR (Number of Pixels Change Rate): The percentage of pixels that change between two cipher-images when a single original pixel is modified. An ideal score is above 99.6%.
+- UACI (Unified Average Changing Intensity): The average intensity difference between those pixels. An ideal score is around 33.4% for 8-bit grayscale or RGB channels.
 
-High NPCR and UACI confirm that the cipher is completely immune to differential image attacks.`;
+High NPCR and UACI scores confirm the cipher resists differential image attacks.`;
   }
 
   if (q.includes('s-box') || q.includes('spn') || q.includes('attack') || q.includes('linear')) {
-    return `### Attacks Prevented by Dual S-Box SPN Architecture:
+    return `CipherShield's Dual S-Box SPN architecture defends against three major attacks:
 
-1. **Linear Cryptanalysis:**
-   - The original 1929 Hill cipher is vulnerable because matrix multiplication is strictly linear ($C = P \\cdot K \\pmod{256}$).
-   - CipherShield inserts an **AES-grade non-linear S-Box** before matrix multiplication, shattering linear approximations.
-2. **Differential Cryptanalysis:**
-   - Dynamic round keys combined with byte permutation prevent predictable input-difference to output-difference trails.
-3. **Known-Plaintext & Chosen-Ciphertext Attacks:**
-   - Because the matrix keys are dynamically regenerated via SHA-512 nonces, capturing one ciphertext block gives an adversary zero information about past or future blocks.`;
+1. Linear Cryptanalysis: The classic 1929 Hill Cipher is purely linear (C = P × K mod 256). CipherShield inserts an AES-grade non-linear S-Box before matrix multiplication, breaking linear approximations.
+2. Differential Cryptanalysis: Dynamic round keys combined with byte permutation prevent predictable input-to-output difference trails.
+3. Known-Plaintext and Chosen-Ciphertext Attacks: Because matrix keys are dynamically regenerated using SHA-512 nonces, capturing one ciphertext block reveals nothing about past or future blocks.`;
   }
 
   if (q.includes('round') || q.includes('rounds')) {
-    return `### Recommended Round Configuration:
+    return `CipherShield supports 2, 4, 8, or 16 rounds:
 
-CipherShield supports **2, 4, 8, or 16 rounds**:
-- **2 Rounds:** Ultra-fast, but offers minimal security margin against structural attacks.
-- **4 Rounds (Balanced Default):** High diffusion (>45% avalanche) with sub-millisecond execution.
-- **8 Rounds (Recommended for High Security):** Maximum diffusion, ideal entropy (>7.95), and strong resistance against differential cryptanalysis.
-- **16 Rounds (Military-Grade):** Full saturation, ideal for sensitive files or multi-megabyte payloads.`;
+- 2 rounds: Very fast, but offers minimal margin against structural attacks.
+- 4 rounds (balanced default): Strong diffusion (>45% avalanche) in under a millisecond.
+- 8 rounds (recommended for high security): Maximum diffusion, near-ideal entropy (>7.95), and strong resistance to differential cryptanalysis.
+- 16 rounds (maximum strength): Best for sensitive files or larger payloads.`;
   }
 
   // Dynamic Context-Aware Default Response for Cryptographic queries
-  return `### CipherShield Cryptographic Analysis:
+  return `Your current CipherShield configuration uses a ${context.matrixSize || '4×4'} matrix, ${context.rounds || '4'} rounds, and a ${context.keyLength || '256'}-bit key.
 
-- **Active Configuration:** Matrix: **${context.matrixSize || '4×4'}**, Rounds: **${context.rounds || '4'}**, Key Length: **${context.keyLength || '256'} bits**.
-- **Cryptographic Engine:** The Enhanced Dynamic Hill Cipher combines **Confusion** (via Dual S-Boxes) and **Diffusion** (via modular matrix multiplication mod 256).
-
-**Tips for your encryption:**
-- Maintain **rounds $\\ge 4$** and **matrix size $\\ge 4\\times 4$** for high diffusion.
-- Ideal Shannon Entropy is close to **8.0 bits/byte** and Avalanche Effect should be approximately **50%**.`;
+The Enhanced Dynamic Hill Cipher combines confusion (via Dual S-Boxes) with diffusion (via modular matrix multiplication mod 256). For strong results, keep rounds at 4 or higher and matrix size at 4×4 or larger—this typically gives Shannon Entropy close to 8.0 bits/byte and an Avalanche Effect around 50%.`;
 }
 
 /**
@@ -296,7 +277,7 @@ CRITICAL SCOPE RESTRICTION & GUARDRAILS:
    - Cipher tuning: Matrix dimensions (2x2, 3x3, 4x4, 8x8) and round counts (2, 4, 8, 16).
 2. IF THE USER ASKS ANY QUESTION NOT RELATED TO CIPHERSHIELD AI OR CRYPTOGRAPHY (e.g. general chit-chat like "how was your day", coding other projects, general world knowledge, politics, homework, entertainment, recipes, casual unrelated questions):
    YOU MUST POLITELY DECLINE AND REFUSE TO ANSWER. Respond with this exact standard reply:
-   "I am specifically dedicated to **CipherShield AI** and cryptographic security. I can only assist with questions related to this project (such as Hill Cipher mathematics, SPN architecture, S-Boxes, matrix configurations, or security analysis metrics). Please ask a question related to CipherShield AI or cryptography!"
+   "I am specifically dedicated to CipherShield AI and cryptographic security. I can only assist with questions related to this project (such as Hill Cipher mathematics, SPN architecture, S-Boxes, matrix configurations, or security analysis metrics). Please ask a question related to CipherShield AI or cryptography!"
 
 Current Cryptographic Context:
 - Active Encryption Rounds: ${context.rounds || '4'}
@@ -304,8 +285,9 @@ Current Cryptographic Context:
 - Key Length: ${context.keyLength || '256'} bits
 
 Formatting:
-- Be concise, authoritative, and helpful when the query is within scope.
-- Use markdown formatting with bolding, lists, and code blocks.`;
+- Reply like a normal, natural chat conversation—concise, clear, and helpful.
+- Use plain text only: do NOT use Markdown headings (###), bold asterisks (**...**), or LaTeX math ($...$ or $$...$$).
+- Write formulas and symbols in plain readable text (for example: log2(256) = 8, 4x4, >= 4, mod 256).`;
 
   // Format messages ensuring it starts with user
   const formattedContents = [];

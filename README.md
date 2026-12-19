@@ -3,6 +3,8 @@
 ![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![MongoDB](https://img.shields.io/badge/MongoDB-8-47A248?logo=mongodb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Multi--Stage-2496ED?logo=docker&logoColor=white)
+![AWS EC2](https://img.shields.io/badge/AWS-EC2-FF9900?logo=amazonwebservices&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 A production-ready full-stack MERN application implementing an **Enhanced Dynamic Hill Cipher** with SPN (Substitution-Permutation Network) architecture, dual S-Box layers, image encryption, ML-based security prediction, and a professional cybersecurity dashboard.
@@ -115,6 +117,34 @@ A pure JavaScript decision-tree heuristic classifier.
 **Frontend**: React, Vite, Tailwind CSS, Framer Motion, Recharts, Zustand, Axios, React Router, Lucide React
 
 **Backend**: Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs, Multer
+
+**DevOps & Cloud**: Docker (multi-stage build), Docker Compose, AWS EC2
+
+---
+
+## 🐳 Docker & AWS EC2 Deployment
+
+This project uses a unified multi-stage `Dockerfile` that builds the React frontend (`npm run build`) and serves both the UI and Express API from a single container on port `5003`.
+
+### Build & Run Locally
+```bash
+docker build -t ciphershield-app .
+docker run -d --name ciphershield-app -p 5003:5003 --env-file ./server/.env ciphershield-app
+```
+Or with Docker Compose:
+```bash
+docker compose up --build -d
+```
+
+### Deploy on AWS EC2 (`linux/amd64`)
+```bash
+# Build for linux/amd64 and push to Docker Hub
+docker buildx build --platform linux/amd64 -t <dockerhub-user>/ciphershield-app:latest . --push
+
+# On your AWS EC2 instance
+docker pull <dockerhub-user>/ciphershield-app:latest
+docker run -d --name ciphershield-app --restart unless-stopped -p 5003:5003 --env-file .env <dockerhub-user>/ciphershield-app:latest
+```
 
 ---
 

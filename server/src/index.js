@@ -12,8 +12,15 @@ import mlRoutes from './routes/ml.js';
 import adminRoutes from './routes/admin.js';
 import reportRoutes from './routes/reports.js';
 import aiRoutes from './routes/ai.js';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const publicDir = path.resolve(__dirname, '../public');
 
 const app = express();
 const PORT = process.env.PORT || 5003;
@@ -23,6 +30,7 @@ connectDB();
 
 // Security middleware
 app.use(helmet({
+  contentSecurityPolicy: false,
   crossOriginResourcePolicy: { policy: 'cross-origin' }
 }));
 
@@ -32,16 +40,26 @@ const allowedOrigins = [
   'https://ciphershield-nine.vercel.app'
 ].filter(Boolean);
 
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true,
-}));
+app.use((req, res, next) => {
+  const hostOriginHttp = req.headers.host ? `http://${req.headers.host}` : null;
+  const hostOriginHttps = req.headers.host ? `https://${req.headers.host}` : null;
+
+  cors({
+    origin: function (origin, callback) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin === hostOriginHttp ||
+        origin === hostOriginHttps
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+  })(req, res, next);
+});
 
 // Rate limiting
 const limiter = rateLimit({
@@ -64,6 +82,7 @@ app.use((req, res, next) => {
 
 // Body parsing
 app.use(express.json({ limit: '50mb' }));
+app.use(express.static(publicDir));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // Static files for uploads
@@ -83,6 +102,15 @@ app.use('/api/reports', reportRoutes);
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', version: '1.0.0', name: 'CipherShield AI API', uptime: process.uptime() });
 });
+
+// Serve built frontend from server/public
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(publicDir, 'index.html'));
+  });
+}
 
 // Error handler
 app.use((err, req, res, next) => {
